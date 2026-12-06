@@ -1,0 +1,16 @@
+# STM32F401 Non-Blocking LED Chaser
+
+Bare-metal firmware written in pure C (CMSIS) for **STM32F401CCU6 (Black Pill)**. Implements a non-blocking 5-LED running light with cyclic speed control via a tactile button.
+
+## Key Engineering Concepts
+* **Non-Blocking Timing (`SysTick`):** Configured a 1 ms system tick interrupt (`16 MHz / 16000`) to schedule tasks independently without blocking `delay()` loops.
+* **Input & Debouncing:** Configured `PB1` as an input with an internal Pull-Up resistor (`PUPDR`) and implemented a 200 ms software debounce filter with edge detection.
+* **Multi-Port GPIO Control:** Synchronized outputs across `GPIOA` (`PA8`) and `GPIOB` (`PB12`–`PB15`).
+
+## Hardware Pinout
+
+| Pin | Mode | Function |
+| :--- | :--- | :--- |
+| `PB1` | Input (Pull-Up) | Tactile button to `GND` (switches speed: 300 ms → 100 ms → 30 ms) |
+| `PA8` | Output (Push-Pull) | LED 1 via 220Ω resistor |
+| `PB12` – `PB15` | Output (Push-Pull) | LEDs 2–5 via 220Ω resistors |
