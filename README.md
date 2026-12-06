@@ -14,3 +14,9 @@ Bare-metal firmware written in pure C (CMSIS) for **STM32F401CCU6 (Black Pill)**
 | `PB1` | Input (Pull-Up) | Tactile button to `GND` (switches speed: 300 ms → 100 ms → 30 ms) |
 | `PA8` | Output (Push-Pull) | LED 1 via 220Ω resistor |
 | `PB12` – `PB15` | Output (Push-Pull) | LEDs 2–5 via 220Ω resistors |
+
+## Hardware Setup
+
+![Breadboard Overview](chaser1.jpg)
+
+![Close-up Wiring](chaser2.jpg)
